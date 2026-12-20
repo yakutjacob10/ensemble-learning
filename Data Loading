@@ -1,0 +1,25 @@
+import pandas as pd
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import accuracy_score, classification_report
+
+# تحميل الداتا سيت من رابط مباشر (تحتوي على 3 كلاسات)
+url = "https://githubusercontent.com"
+df = pd.read_csv(url)
+
+# عرض أول 5 صفوف للتأكد من البيانات
+print("شكل البيانات:", df.shape)
+display(df.head())
+
+# تقسيم البيانات إلى ميزات (X) وهدف (y)
+X = df.drop('species', axis=1)
+y = df['species']
+
+# تقسيم التدريب والاختبار (80% تدريب - 20% اختبار)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# توحيد مقياس البيانات (Scaling)
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
