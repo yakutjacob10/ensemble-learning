@@ -1,0 +1,9 @@
+from sklearn.neighbors import KNeighborsClassifier
+
+# بناء وتدريب الموديل الثالث
+knn_model = KNeighborsClassifier(n_neighbors=5)
+knn_model.fit(X_train_scaled, y_train)
+
+# التوقع والتقييم
+knn_pred = knn_model.predict(X_test_scaled)
+print(f"دقة الموديل الثالث (KNN): {accuracy_score(y_test, knn_pred):.2%}")
