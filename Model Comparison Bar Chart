@@ -1,0 +1,41 @@
+import matplotlib.pyplot as plt
+
+# 1. حساب وتخزين دقة كل موديل في قاموس
+accuracies = {
+    'Random Forest': accuracy_score(y_test, rf_pred) * 100,
+    'SVM': accuracy_score(y_test, svm_pred) * 100,
+    'KNN': accuracy_score(y_test, knn_pred) * 100,
+    'Voting Ensemble': accuracy_score(y_test, final_pred) * 100
+}
+
+models = list(accuracies.keys())
+scores = list(accuracies.values())
+
+# 2. إعداد حجم الرسم والألوان (تمييز عمود التصويت بلون مختلف)
+plt.figure(figsize=(9, 5))
+colors = ['#4A90E2', '#50E3C2', '#F5A623', '#D0021B']
+
+bars = plt.bar(models, scores, color=colors, width=0.5)
+
+# 3. إضافة العناوين والتنسيق
+plt.title('Comparison of Model Accuracies vs. Voting Ensemble', fontsize=14, fontweight='bold', pad=15)
+plt.ylabel('Accuracy (%)', fontsize=12)
+plt.ylim(0, 110) # توسيع المحور الرأسي لإعطاء مساحة للأرقام فوق الأعمدة
+plt.grid(axis='y', linestyle='--', alpha=0.5)
+
+# 4. كتابة نسبة الدقة الدقيقة فوق كل عمود
+for bar in bars:
+    height = bar.get_height()
+    plt.text(
+        bar.get_x() + bar.get_width() / 2.0,
+        height + 1.5,
+        f'{height:.2f}%',
+        ha='center',
+        va='bottom',
+        fontsize=11,
+        fontweight='bold'
+    )
+
+# عرض الرسم
+plt.tight_layout()
+plt.show()
