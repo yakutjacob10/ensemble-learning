@@ -1,0 +1,21 @@
+from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
+import matplotlib.pyplot as plt
+
+# 1. حساب مصفوفة الارتباك بناءً على القيم الحقيقية وتوقعات التصويت
+cm = confusion_matrix(y_test, final_pred, labels=voting_clf.classes_)
+
+# 2. إعداد الرسم وعرض المصفوفة بألوان متدرجة واضحة
+fig, ax = plt.subplots(figsize=(7, 5))
+disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=voting_clf.classes_)
+
+disp.plot(cmap='Blues', ax=ax, values_format='d')
+
+# 3. إضافة العناوين والتنسيق
+plt.title('Confusion Matrix - Voting Ensemble Model', fontsize=13, fontweight='bold', pad=15)
+plt.xlabel('Predicted Label', fontsize=11)
+plt.ylabel('True Label', fontsize=11)
+plt.grid(False) # إخفاء خطوط الشبكة لتجنب تداخلها مع مربعات المصفوفة
+
+# عرض الرسم
+plt.tight_layout()
+plt.show()
