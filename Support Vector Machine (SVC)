@@ -1,0 +1,9 @@
+from sklearn.svm import SVC
+
+# بناء وتدريب الموديل الثاني
+svm_model = SVC(kernel='rbf', probability=True, random_state=42)
+svm_model.fit(X_train_scaled, y_train)
+
+# التوقع والتقييم
+svm_pred = svm_model.predict(X_test_scaled)
+print(f"دقة الموديل الثاني (SVM): {accuracy_score(y_test, svm_pred):.2%}")
