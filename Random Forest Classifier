@@ -1,0 +1,9 @@
+from sklearn.ensemble import RandomForestClassifier
+
+# بناء وتدريب الموديل الأول
+rf_model = RandomForestClassifier(n_estimators=100, random_state=42)
+rf_model.fit(X_train_scaled, y_train)
+
+# التوقع والتقييم
+rf_pred = rf_model.predict(X_test_scaled)
+print(f"دقة الموديل الأول (Random Forest): {accuracy_score(y_test, rf_pred):.2%}")
